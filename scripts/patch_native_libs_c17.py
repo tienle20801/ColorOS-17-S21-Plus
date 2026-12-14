@@ -199,6 +199,24 @@ def main() -> None:
     crit_src = os.path.join(args.stock_dir, "system/system_ext/bin/criticallog")
     if os.path.isfile(crit_src):
         patch_criticallog(crit_src, os.path.join(args.out_dir, "system/system_ext/bin/criticallog"), args.verify)
+
+    # Samsung vendor Camera HAL: stub ExynosCamera::m_vplPreloadThreadFunc (fixes libvpl.so SIGSEGV on session close)
+    cam_rel = "system/vendor/lib64/libexynoscamera3.so"
+    cam_candidates = [
+        os.path.join(args.stock_dir, cam_rel),
+        os.path.join(REPO_ROOT, "downloads/coloros17/libexynoscamera3.so.pre-vpl-fix.bak"),
+    ]
+    cam_src = next((p for p in cam_candidates if os.path.isfile(p)), None)
+    if cam_src:
+        cam_dst = os.path.join(args.out_dir, cam_rel)
+        patch_symbols(
+            cam_src,
+            cam_dst,
+            [("_ZN7android12ExynosCamera22m_vplPreloadThreadFuncEv", INSN_RET_W0_ZERO, True)],
+            args.verify,
+        )
+    else:
+        print(f"  [SKIP] {cam_rel} (stock vendor lib not found; run install_coloros17_bundle.sh --pull-vendor-stock)")
     print("Native ELF64 C17 patching complete.")
 
 

@@ -1,6 +1,0 @@
-# Samsung Exynos 2100 (slsi_ts / sec_touchscreen) wakeup keys
-key 143   WAKEUP    WAKE
-key 172   WAKEUP    WAKE
-key 116   WAKEUP    WAKE
-# Map slsi_ts gesture event (0x01c7 / 455) without WAKE; gated via stylus_buttons_enabled=0
-key 455   STYLUS_BUTTON_TAIL

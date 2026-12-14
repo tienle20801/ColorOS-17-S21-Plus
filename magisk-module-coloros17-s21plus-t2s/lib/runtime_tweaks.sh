@@ -104,6 +104,14 @@ ensure_als_copr_daemon_running() {
 }
 
 ensure_bt_audio_hal_running() {
+    for _bt_perm in \
+        android.permission.BLUETOOTH_CONNECT \
+        android.permission.BLUETOOTH_SCAN \
+        android.permission.BLUETOOTH_ADVERTISE; do
+        pm grant com.android.systemui "$_bt_perm" >/dev/null 2>&1 || true
+    done
+    log "service" "Granted SystemUI runtime Bluetooth permissions (fixes SysUiBg QS Volume/Media freeze)"
+
     local _bt_jar="$MODDIR/system/bin/t2s_bt_audio_hal.jar"
     [ -f "$_bt_jar" ] || _bt_jar="/system/bin/t2s_bt_audio_hal.jar"
     if [ -f "$_bt_jar" ] && [ -z "$(pidof t2s_bt_audio_hal 2>/dev/null)" ]; then

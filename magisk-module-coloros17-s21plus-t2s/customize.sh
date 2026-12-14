@@ -60,6 +60,7 @@ set_perm "$MODPATH/system/bin/t2s_bt_audio_hal.jar" 0 0 0644 u:object_r:system_f
 set_perm "$MODPATH/system/bin/t2s_nfc_hal.jar" 0 0 0644 u:object_r:system_file:s0
 set_perm "$MODPATH/system/product/overlay/ColorOST2sOverlay.apk" 0 0 0644 u:object_r:system_file:s0
 set_perm "$MODPATH/system/product/overlay/ColorOST2sWifiOverlay.apk" 0 0 0644 u:object_r:system_file:s0
+set_perm "$MODPATH/system/product/overlay/ColorOST2sSettingsOverlay.apk" 0 0 0644 u:object_r:system_file:s0
 set_perm "$MODPATH/system/app/AONService/AONService.apk" 0 0 0644 u:object_r:system_file:s0
 for _t2sxml in "$MODPATH/system/etc/t2s/"*.xml; do
   [ -f "$_t2sxml" ] && set_perm "$_t2sxml" 0 0 0644 u:object_r:system_file:s0
@@ -129,12 +130,14 @@ SVC_SHA="$(file_sha256 "$MODPATH/system/framework/services.jar")"
 OP_SHA="$(file_sha256 "$MODPATH/system/framework/oplus-services.jar")"
 OVL_SHA="$(file_sha256 "$MODPATH/system/product/overlay/ColorOST2sOverlay.apk")"
 WOVL_SHA="$(file_sha256 "$MODPATH/system/product/overlay/ColorOST2sWifiOverlay.apk")"
+SOVL_SHA="$(file_sha256 "$MODPATH/system/product/overlay/ColorOST2sSettingsOverlay.apk")"
 AON_SHA="$(file_sha256 "$MODPATH/system/app/AONService/AONService.apk")"
 
 OLD_SVC_SHA="$(saved_sha_for services.jar system/framework/services.jar)"
 OLD_OP_SHA="$(saved_sha_for oplus-services.jar system/framework/oplus-services.jar)"
 OLD_OVL_SHA="$(saved_sha_for ColorOST2sOverlay.apk system/product/overlay/ColorOST2sOverlay.apk)"
 OLD_WOVL_SHA="$(saved_sha_for ColorOST2sWifiOverlay.apk system/product/overlay/ColorOST2sWifiOverlay.apk)"
+OLD_SOVL_SHA="$(saved_sha_for ColorOST2sSettingsOverlay.apk system/product/overlay/ColorOST2sSettingsOverlay.apk)"
 OLD_AON_SHA="$(saved_sha_for AONService.apk system/app/AONService/AONService.apk)"
 
 if [ -z "$SVC_SHA" ] || [ "$SVC_SHA" != "$OLD_SVC_SHA" ]; then
@@ -153,7 +156,7 @@ else
   ui_print "- oplus-services.jar unchanged -> kept warm ART cache"
 fi
 
-if [ "$VELVET_LINKED" -eq 1 ] || [ -z "$OVL_SHA" ] || [ "$OVL_SHA" != "$OLD_OVL_SHA" ] || [ -z "$WOVL_SHA" ] || [ "$WOVL_SHA" != "$OLD_WOVL_SHA" ] || [ -z "$AON_SHA" ] || [ "$AON_SHA" != "$OLD_AON_SHA" ]; then
+if [ "$VELVET_LINKED" -eq 1 ] || [ -z "$OVL_SHA" ] || [ "$OVL_SHA" != "$OLD_OVL_SHA" ] || [ -z "$WOVL_SHA" ] || [ "$WOVL_SHA" != "$OLD_WOVL_SHA" ] || [ -z "$SOVL_SHA" ] || [ "$SOVL_SHA" != "$OLD_SOVL_SHA" ] || [ -z "$AON_SHA" ] || [ "$AON_SHA" != "$OLD_AON_SHA" ]; then
   rm -rf /data/system/package_cache/* 2>/dev/null
   rm -f /data/resource-cache/system@product@overlay@ColorOST2s*.apk@idmap 2>/dev/null
   ui_print "- APK(s) changed -> cleared package_cache & ColorOST2s idmap cache"
@@ -166,6 +169,7 @@ services.jar $SVC_SHA
 oplus-services.jar $OP_SHA
 ColorOST2sOverlay.apk $OVL_SHA
 ColorOST2sWifiOverlay.apk $WOVL_SHA
+ColorOST2sSettingsOverlay.apk $SOVL_SHA
 AONService.apk $AON_SHA
 EOF
 chmod 0644 "$FW_SHA_FILE"

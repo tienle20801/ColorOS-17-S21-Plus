@@ -14,6 +14,24 @@
 device_audit_*.txt
 magisk-module-*/dist/
 
+# ColorOS 17 only on GitHub (exclude legacy ColorOS 15 & 16 modules, scripts & docs)
+/magisk-module-coloros-s21plus-t2s/
+/magisk-module-coloros16-s21plus-t2s/
+/01_device_profile_SM-G996N.md
+/02_rom_landscape_S21_Plus_t2s.md
+/03_coloros_bugs_and_fixes_S21_Plus.md
+/04_macos_flashing_and_backup_guide.md
+/05_coloros_smali_and_hal_porting_blueprint.md
+/06_install_log_and_boot_debug_handoff.md
+/scripts/*coloros16*
+/scripts/*_c16*
+/scripts/build_coloros_fix_module.sh
+/scripts/install_coloros_bundle.sh
+/scripts/patch_framework_dex.py
+/scripts/patch_native_libs.py
+/scripts/sf_multi_download.py
+/scripts/coloros_adb_fix.sh
+
 # Third-party binary tools (keep only custom open-source HAL/service source code)
 /tools/*
 !/tools/aon_service/

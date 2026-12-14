@@ -1,8 +1,8 @@
-# Technical Architecture & Porting Reference: ColorOS 17 / 16 / 15 on Exynos 2100 (`t2s`)
+# Technical Architecture & Porting Reference: ColorOS 17 on Exynos 2100 (`t2s`)
 
 **Language / Ngôn ngữ:** **English** | [Tiếng Việt](TECHNICAL_ARCHITECTURE.vi.md) · **README:** [EN](../README.md) | [VI](../README.vi.md)
 
-This document details the low-level engineering, binary patches, kernel/SELinux/BPF adaptations, and custom HAL bridge daemons developed to run **ColorOS 17 (`PLG120_17.0.0.12(CN01)`, Android 17 / SDK 36.1)** on the **Samsung Galaxy S21+ 5G (`SM-G996N` / `t2s`, Exynos 2100, Linux `5.4.302`)**.
+This document details the low-level engineering, reproducible binary patchers (ELF64 AArch64 + DEX v41), kernel/SELinux/ueventd/BPF adaptations, and custom HAL bridge daemons developed to run **ColorOS 17 (`PLG120_17.0.0.12(CN01)`, Android 17 / SDK 36.1)** on the **Samsung Galaxy S21+ 5G (`SM-G996N` / `t2s`, Exynos 2100, Linux `5.4.302`)**.
 
 ---
 
@@ -31,11 +31,12 @@ flowchart TD
 2. **Kernel Selection (`scripts/prepare_kernel_v552_erofs.py`)**:
    - `ChicletKernel v7.1` (`5.4.305`) hits an early `SOFT, PANIC` loop (~38s) before `/init` on `SM-G996N` (`HZA9`, Rev `22`).
    - `ChicletKernel v5.5.2` (`5.4.302`) boots cleanly with `CONFIG_EROFS_FS` + `BPF`, keeping stock Rev `22` `dtbo.img`, removing `/product` from `boot` & `vendor_boot` fstabs (avoids `ELOOP` because ColorOS symlinks `/product -> /system/product`), adding `enforcing=0` to `vendor_boot` cmdline, and binary-patching `sel_write_enforce` (`e8079f1a -> e8031f2a`).
-3. **SELinux `30.0 -> 31.0` Vendor CIL Migration**:
-   - Android 17 removes `30.0.cil`. Update `/vendor/etc/selinux/plat_sepolicy_vers.txt` to `31.0`, rename `_30_0` -> `_31_0` across vendor CILs, declare missing `typeattribute *_31_0` symbols, and validate all 4 policy combinations with ColorOS 17's `secilc`.
-4. **HIDL `hwservicemanager` & Linux `5.4` Tethering BPF Compat (`00_c17_bpf_compat.rc`)**:
-   - ColorOS 17 sets `hwservicemanager.always_sets_disabled=true`; override to `false` in `/vendor/build.prop`, `init.exynos2100.rc`, and `on early-init` so Exynos HIDL HALs (`keymaster@4.0`, `audio@6.0`, `camera.provider@4.0`) start.
-   - Bind-mount `netbpfload_c17` and `libservice-connectivity_c17.so` over `/apex/com.android.tethering/{bin/netbpfload,lib64/libservice-connectivity.so}` in `on post-fs-data` before `netd`.
+3. **SELinux `30.0 -> 31.0` Vendor CIL Migration & `ueventd.rc` (`scripts/prep_c17_vendor_twrp.py`)**:
+   - Android 17 removes `30.0.cil`. `prep_c17_vendor_twrp.py` updates `/vendor/etc/selinux/plat_sepolicy_vers.txt` to `31.0`, renames `_30_0` -> `_31_0` across vendor CILs, adds missing `typeattribute *_31_0` symbols computed against `31.0.cil`, creates `*_debug.cil`, and validates both release & debug combinations with ColorOS 17's `secilc` (`EXIT=0`) before touching `/vendor`.
+   - Android 17 `/system/etc/ueventd.rc` only imports `/vendor/etc/ueventd.rc`, ignoring Samsung's `/vendor/ueventd.rc` (leaving `/dev/tzdev` `0600 root:root` and deadlocking `tzdaemon` -> `keymaster@4.0` -> `keystore2` -> `apexd`). `prep_c17_vendor_twrp.py` copies `/vendor/ueventd.rc` -> `/vendor/etc/ueventd.rc` (`0644`).
+4. **HIDL `hwservicemanager`, BT VINTF & Linux `5.4` Tethering BPF Compat (`scripts/patch_c17_bpf_compat.py`)**:
+   - ColorOS 17 sets `hwservicemanager.always_sets_disabled=true` and drops `wait_for_keymaster`; `prep_c17_vendor_twrp.py` sets `hwservicemanager.always_sets_disabled=false`, starts `hwservicemanager` in `init.exynos2100.rc`, comments out `exec_start wait_for_keymaster`, and injects `vendor.mediatek.hardware.bluetooth.audio@2.1` into `/vendor/etc/vintf/manifest.xml`.
+   - `patch_c17_bpf_compat.py` extracts `netbpfload` + `libservice-connectivity.so` from `com.android.tethering.apex`, patches `netbpfload` (`0xb050`: `0x54000128` -> `0x14000016`) and `LoopbackEventHandler::{Start,Stop}` (`mov w0, #0; ret`), and `00_c17_bpf_compat.rc` bind-mounts them over `/apex/com.android.tethering/` in `on post-fs-data`.
 5. **Brightness Schema & RRO Signing (`scripts/build_coloros17_fix_module.sh`)**:
    - ColorOS 17 uses `ro.display.brightness.curve.name=expressiveness`; using a ColorOS 15 `powersaving` XML causes `OplusDisplayBrightnessModel.getValueByCurve` NPE bootloop.
    - Android 17 `OverlayManager` rejects APK v4 `.idsig` sidecars; pass `--v4-signing-enabled false` to `apksigner` and remove `.idsig`.

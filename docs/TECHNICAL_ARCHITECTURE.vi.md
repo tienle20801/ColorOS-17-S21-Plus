@@ -1,8 +1,8 @@
-# Kiến trúc Kỹ thuật & Tài liệu Porting: ColorOS 17 / 16 / 15 trên Exynos 2100 (`t2s`)
+# Kiến trúc Kỹ thuật & Tài liệu Porting: ColorOS 17 trên Exynos 2100 (`t2s`)
 
 **Language / Ngôn ngữ:** [English](TECHNICAL_ARCHITECTURE.md) | **Tiếng Việt** · **README:** [EN](../README.md) | [VI](../README.vi.md)
 
-Tài liệu này mô tả chi tiết kiến trúc hệ thống, các bản vá nhị phân (ELF64 AArch64 + DEX v41), thích nghi kernel/SELinux/BPF và các daemon HAL Java tự viết để chạy **ColorOS 17 (`PLG120_17.0.0.12(CN01)`, Android 17 / SDK 36.1)** trên **Samsung Galaxy S21+ 5G (`SM-G996N` / `t2s`, Exynos 2100, Linux `5.4.302`)**.
+Tài liệu này mô tả chi tiết kiến trúc hệ thống, bộ vá nhị phân tái tạo được (ELF64 AArch64 + DEX v41), thích nghi kernel/SELinux/ueventd/BPF và các daemon HAL Java tự viết để chạy **ColorOS 17 (`PLG120_17.0.0.12(CN01)`, Android 17 / SDK 36.1)** trên **Samsung Galaxy S21+ 5G (`SM-G996N` / `t2s`, Exynos 2100, Linux `5.4.302`)**.
 
 ---
 
@@ -31,11 +31,12 @@ flowchart TD
 2. **Chọn Kernel (`scripts/prepare_kernel_v552_erofs.py`)**:
    - `ChicletKernel v7.1` (`5.4.305`) bị vòng lặp `SOFT, PANIC` (~38s) trước `/init` trên `SM-G996N` (`HZA9`, Rev `22`).
    - `ChicletKernel v5.5.2` (`5.4.302`) boot ổn định với `EROFS` + `BPF`, giữ nguyên `dtbo.img` Rev `22`, xóa dòng `/product` khỏi `fstab` trong `boot` & `vendor_boot` (tránh `ELOOP` vì ColorOS symlink `/product -> /system/product`), thêm `enforcing=0` vào cmdline `vendor_boot` và vá nhị phân `sel_write_enforce` (`e8079f1a -> e8031f2a`).
-3. **Di trú SELinux Vendor CIL `30.0 -> 31.0`**:
-   - Android 17 bỏ `30.0.cil`. Đổi `/vendor/etc/selinux/plat_sepolicy_vers.txt` thành `31.0`, đổi `_30_0` -> `_31_0` trong các file CIL vendor, bổ sung các `typeattribute *_31_0` còn thiếu và kiểm tra compile 4 tổ hợp bằng `secilc` của ColorOS 17.
-4. **Bật `hwservicemanager` & Tương thích BPF Linux `5.4` (`00_c17_bpf_compat.rc`)**:
-   - ColorOS 17 mặc định đặt `hwservicemanager.always_sets_disabled=true`; ép `false` trong `/vendor/build.prop`, `init.exynos2100.rc` và `on early-init` để các HIDL HAL của Exynos (`keymaster@4.0`, `audio@6.0`, `camera.provider@4.0`) hoạt động.
-   - Bind-mount `netbpfload_c17` và `libservice-connectivity_c17.so` đè lên `/apex/com.android.tethering/{bin/netbpfload,lib64/libservice-connectivity.so}` ở `on post-fs-data` trước khi `netd` chạy.
+3. **Di trú SELinux Vendor CIL `30.0 -> 31.0` & `ueventd.rc` (`scripts/prep_c17_vendor_twrp.py`)**:
+   - Android 17 bỏ `30.0.cil`. `prep_c17_vendor_twrp.py` đổi `/vendor/etc/selinux/plat_sepolicy_vers.txt` thành `31.0`, đổi `_30_0` -> `_31_0` trong CIL vendor, tự tính và bổ sung `typeattribute *_31_0` còn thiếu từ `31.0.cil`, tạo `*_debug.cil` và compile kiểm chứng cả 2 bản release & debug bằng `secilc` của ColorOS 17 (`EXIT=0`) trước khi ghi xuống `/vendor`.
+   - `/system/etc/ueventd.rc` trên Android 17 chỉ import `/vendor/etc/ueventd.rc` mà bỏ qua `/vendor/ueventd.rc` của Samsung (khiến `/dev/tzdev` giữ `0600 root:root` làm treo dây chuyền `tzdaemon` -> `keymaster@4.0` -> `keystore2` -> `apexd`). `prep_c17_vendor_twrp.py` chép `/vendor/ueventd.rc` -> `/vendor/etc/ueventd.rc` (`0644`).
+4. **Bật `hwservicemanager`, VINTF BT & Tương thích BPF Linux `5.4` (`scripts/patch_c17_bpf_compat.py`)**:
+   - ColorOS 17 đặt `hwservicemanager.always_sets_disabled=true` và bỏ `wait_for_keymaster`; `prep_c17_vendor_twrp.py` đặt `hwservicemanager.always_sets_disabled=false`, bật `hwservicemanager` trong `init.exynos2100.rc`, comment dòng `exec_start wait_for_keymaster` và bổ sung `vendor.mediatek.hardware.bluetooth.audio@2.1` vào `/vendor/etc/vintf/manifest.xml`.
+   - `patch_c17_bpf_compat.py` trích xuất `netbpfload` + `libservice-connectivity.so` từ `com.android.tethering.apex`, vá `netbpfload` (`0xb050`: `0x54000128` -> `0x14000016`) cùng `LoopbackEventHandler::{Start,Stop}` (`mov w0, #0; ret`), và `00_c17_bpf_compat.rc` bind-mount đè lên `/apex/com.android.tethering/` tại `on post-fs-data`.
 5. **Schema Độ sáng & Ký RRO (`scripts/build_coloros17_fix_module.sh`)**:
    - ColorOS 17 dùng `ro.display.brightness.curve.name=expressiveness`; dùng XML `powersaving` của ColorOS 15 sẽ gây NPE `OplusDisplayBrightnessModel.getValueByCurve` và bootloop.
    - `OverlayManager` trên Android 17 từ chối file `.idsig` (APK v4); bắt buộc truyền `--v4-signing-enabled false` cho `apksigner` và xóa `.idsig`.
