@@ -1,0 +1,6 @@
+id=coloros_s21plus_t2s_aio_fix
+name=ColorOS S21+ (t2s / SM-G996N) All-in-One Fix
+version=v1.2.8
+versionCode=128
+author=Exynos2100-ColorOS-Fix-Suite
+description=Systemless fixes for ColorOS GSI/Port on Samsung Galaxy S21+ Exynos 2100 (t2s / SM-G996N): signed ColorOST2sOverlay.apk (4800mAh power_profile, 1080x2400, 460-step brightness, 120Hz, cutout, biometrics), t2s_face_hal (HIDL Face Unlock) & com.aiunit.aon (Air Gestures), native lib_inputflingerEx/libged_sys/performance HAL no-ops, patched services.jar & oplus-services.jar, libexynoscamera3.so (Front RAW), Codec2 seccomp, early-wake TSP/DT2W/FOD, AFC/PD fast charge, BT A2DP offload, China-ROM GMS iptables & Doze.

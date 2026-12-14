@@ -1,0 +1,6 @@
+id=coloros17_s21plus_t2s_aio_fix
+name=ColorOS 17 S21+ (t2s) AIO Fix
+version=v1.0.0
+versionCode=100
+author=tienle20801 & Antigravity
+description=All-in-one bring-up, brightness, power-key, thermal, battery, MTK GED bypass, BT audio HAL, and GMS/overlay fixes for ColorOS 17 (OP5E11L1 CinnamonBun) on Samsung Galaxy S21+ Exynos 2100 (t2s).

@@ -1,0 +1,79 @@
+# ==============================================================================
+# ColorOS GSI / Port System Properties for Samsung Galaxy S21+ (t2s / SM-G996N)
+# Sources: Exynos-2100/universal2100-common, Exynos-2100/t2s, TrebleDroid,
+#          toraidl/coloros_port, zombienerd8000/voLTE-exynos
+# ==============================================================================
+
+# --- 1. Stability / Rescue Party ---
+persist.sys.disable_rescue=true
+persist.adb.notify=0
+
+# --- 2. Graphics, SurfaceFlinger & 120Hz Refresh Rate (Exynos 2100 Mali) ---
+debug.sf.latch_unsignaled=1
+debug.sf.predict_hwc_composition_strategy=0
+debug.sf.treat_170m_as_sRGB=1
+ro.surface_flinger.has_HDR_display=true
+ro.surface_flinger.has_wide_color_display=true
+ro.surface_flinger.use_color_management=true
+ro.surface_flinger.use_content_detection_for_refresh_rate=true
+ro.surface_flinger.set_display_power_timer_ms=100
+ro.surface_flinger.set_idle_timer_ms=250
+ro.surface_flinger.set_touch_timer_ms=300
+vendor.powerhal.disp.idle_support=false
+persist.sys.sf.hs_mode=3
+debug.renderengine.backend=threaded
+debug.sf.auto_latch_unsignaled=false
+debug.sf.frame_rate_multiple_threshold=120
+ro.surface_flinger.use_smart_90_for_video=true
+
+# --- 2.5. Power Button, SAUPWK Bypass & AOD Wakeup Responsiveness ---
+persist.aod.screenshot.wakeup.delay=0
+persist.aod.screenshot.wakeup.trigger.delay=0
+persist.sys.saupwk_test=true
+persist.sys.saupwk_en=0
+
+# --- 3. Camera Ultra HDR Crash Fix & Video Color/Codec2 (Exynos 2100) ---
+ro.camera.disableJpegR=true
+ro.vendor.cscsupported=1
+vendor.debug.c2.sbwc.enable=true
+
+# --- 4. Bluetooth Audio & A2DP Offload Fix ---
+persist.bluetooth.a2dp_offload.disabled=true
+ro.bluetooth.library_name=libbluetooth.so
+
+# --- 5. Audio Low-Latency / AAudio ---
+audio.offload.min.duration.secs=30
+aaudio.mmap_policy=2
+aaudio.mmap_exclusive_policy=2
+aaudio.hw_burst_min_usec=2000
+af.fast_track_multiplier=1
+
+# --- 6. Ultrasonic UDFPS Metadata (QBT2600 on t2s) ---
+persist.sys.phh.ultrasonic_udfps=true
+persist.sys.phh.samsung_fingerprint=0
+persist.vendor.fingerprint.sensor_type=ultrasonic
+ro.vendor.fingerprint.type=udfps
+ro.vendor.fingerprint.sensor_location=540|1917|140
+ro.vendor.fingerprint.force_calibrate=true
+
+# --- 7. RIL & 5G/4G Mobile Network (VoLTE/IMS disabled per user preference) ---
+ro.telephony.default_network=26,9
+vendor.sec.rild.libpath=/vendor/lib64/libsec-ril.so
+
+# --- 8. Keystore / hermesd Crash Suppression ---
+ro.hardware.keystore=mdfpp
+ro.hardware.keystore_desede=true
+ro.security.keystore.keytype=sakv2,gak,sgak,
+security.securehw.available=false
+security.securenvm.available=false
+
+# --- 9. NFC (NXP SN100U + eSE JCOP5.3T) ---
+ro.vendor.nfc.feature.chipname=NXP_SN100U
+ro.vendor.nfc.support.ese=true
+
+# --- 10. Galaxy S21+ (t2s / SM-G996N) About Device Identity & Display Size ---
+ro.product.cpuinfo=Samsung Exynos 2100
+ro.oplus.display.screenSizeInches.primary=6.7
+ro.oplus.display.screenhole.positon=510,20:570,80
+ro.vendor.oplus.market.name=Samsung Galaxy S21+ 5G
+ro.vendor.oplus.market.enname=Samsung Galaxy S21+ 5G

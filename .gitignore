@@ -1,0 +1,31 @@
+.DS_Store
+**/build/
+**/__pycache__/
+*.pyc
+*.keystore
+*.jks
+*.idsig
+
+# Large local ROM dumps, backups, build outputs, logs & raw device dumps
+/backups/
+/downloads/
+/dist/
+/logs/
+device_audit_*.txt
+magisk-module-*/dist/
+
+# Third-party binary tools (keep only custom open-source HAL/service source code)
+/tools/*
+!/tools/aon_service/
+!/tools/bt_audio_hal/
+!/tools/face_hal/
+!/tools/nfc_hal/
+
+# Exclude OEM/compiled binary payloads inside Magisk modules (reproducible via scripts/)
+magisk-module-*/**/*.jar
+magisk-module-*/**/*.so
+magisk-module-*/**/*.apk
+magisk-module-*/**/*.zip
+magisk-module-*/**/*.img
+magisk-module-*/assets/
+magisk-module-*/system/system_ext/bin/criticallog

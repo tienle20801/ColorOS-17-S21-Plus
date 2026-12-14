@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+    <!-- add for RUS brightness configurations (+20% auto-brightness curve for t2s). -->
+    <version>20261208</version>
+
+    <lux_table name="powersaving">
+        <!-- lux level, nit values (calibrated to user's ~3019 brightness @ 1.5 lux + smooth ramp) -->
+        <lux>0,50</lux>
+        <lux>2,54.5</lux>
+        <lux>4,57</lux>
+        <lux>6,59.5</lux>
+        <lux>8,62</lux>
+        <lux>10,64.5</lux>
+        <lux>15,68</lux>
+        <lux>20,71</lux>
+        <lux>25,74</lux>
+        <lux>30,77</lux>
+        <lux>40,81</lux>
+        <lux>60,87</lux>
+        <lux>95,95</lux>
+        <lux>100,98.4</lux>
+        <lux>200,108</lux>
+        <lux>300,117.6</lux>
+        <lux>400,127.2</lux>
+        <lux>500,135.6</lux>
+        <lux>600,145.2</lux>
+        <lux>700,154.8</lux>
+        <lux>800,164.4</lux>
+        <lux>900,172.8</lux>
+        <lux>1000,182.4</lux>
+        <lux>1100,192</lux>
+        <lux>1200,201.6</lux>
+        <lux>1300,212.4</lux>
+        <lux>1400,222</lux>
+        <lux>1500,232.8</lux>
+        <lux>1600,243.6</lux>
+        <lux>1700,254.4</lux>
+        <lux>1800,266.4</lux>
+        <lux>1900,278.4</lux>
+        <lux>2000,291.6</lux>
+        <lux>2500,336</lux>
+        <lux>3000,380.4</lux>
+        <lux>3500,423.6</lux>
+        <lux>4000,469.2</lux>
+        <lux>5000,489.6</lux>
+        <lux>6000,522</lux>
+        <lux>10000,600</lux>
+        <lux>20000,660</lux>
+        <lux>30000,720</lux>
+        <lux>50000,840</lux>
+        <lux>80000,1020</lux>
+        <lux>100000,1140</lux>
+        <lux>130000,1320</lux>
+        <lux>150000,1440</lux>
+        <lux>170000,1560</lux>
+        <lux>190000,1580</lux>
+        <lux>210000,1590</lux>
+        <lux>230000,1600</lux>
+    </lux_table>
+</root>

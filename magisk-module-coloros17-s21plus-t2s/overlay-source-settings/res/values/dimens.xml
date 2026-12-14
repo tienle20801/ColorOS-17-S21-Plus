@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Match MaskTranslationView circular cutout flush to the 290dp progress ring inner edge (286dp track / 283dp blue arc) -->
+    <dimen name="face_enrolling_preview_size">286.0dp</dimen>
+    <dimen name="face_enroll_preview_init_width">286.0dp</dimen>
+    <dimen name="face_enroll_preview_init_height">286.0dp</dimen>
+</resources>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.aiunit.aon"
+    android:versionCode="1"
+    android:versionName="1.0.0">
+
+    <uses-sdk android:minSdkVersion="34" android:targetSdkVersion="35" />
+
+    <permission
+        android:name="com.aiunit.aon.aidlservice.permission.ACCESS_SERVICE"
+        android:protectionLevel="normal" />
+
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CAMERA" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+
+    <application
+        android:allowBackup="false"
+        android:label="AONService"
+        android:persistent="false">
+        <service
+            android:name="com.aiunit.aon.AONService"
+            android:enabled="true"
+            android:exported="true"
+            android:foregroundServiceType="camera">
+            <intent-filter>
+                <action android:name="com.aiunit.aon.AONService" />
+            </intent-filter>
+        </service>
+    </application>
+</manifest>

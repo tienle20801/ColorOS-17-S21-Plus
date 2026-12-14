@@ -1,0 +1,110 @@
+# ==============================================================================
+# ColorOS GSI / Port System Properties for Samsung Galaxy S21+ (t2s / SM-G996N)
+# Sources: Exynos-2100/universal2100-common, Exynos-2100/t2s, TrebleDroid,
+#          toraidl/coloros_port, zombienerd8000/voLTE-exynos
+# ==============================================================================
+
+# --- 1. Stability / Rescue Party ---
+persist.sys.disable_rescue=true
+persist.adb.notify=0
+# OplusExSystemService registers PreviewHintDialogService only when this is 1.
+persist.sys.is_dpp=0
+
+# --- 2. Graphics, SurfaceFlinger & 120Hz Refresh Rate (Exynos 2100 Mali) ---
+debug.sf.latch_unsignaled=1
+debug.sf.predict_hwc_composition_strategy=0
+debug.sf.disable_client_composition_cache=1
+debug.sf.disable_backpressure=1
+debug.sf.treat_170m_as_sRGB=1
+ro.surface_flinger.has_HDR_display=true
+ro.surface_flinger.has_wide_color_display=true
+ro.surface_flinger.use_color_management=true
+ro.surface_flinger.use_content_detection_for_refresh_rate=true
+ro.surface_flinger.set_display_power_timer_ms=100
+ro.surface_flinger.set_idle_timer_ms=250
+ro.surface_flinger.set_touch_timer_ms=300
+vendor.powerhal.disp.idle_support=false
+persist.sys.sf.hs_mode=3
+debug.renderengine.backend=threaded
+debug.sf.auto_latch_unsignaled=false
+debug.sf.frame_rate_multiple_threshold=120
+ro.surface_flinger.use_smart_90_for_video=true
+# Disable OPPO under-screen light compensation (S21+ TMD4912 already compensates in SensorHAL)
+ro.display.underscreen.lightsensor.support=0
+ro.oplus.fusionlight=false
+
+# --- 2.5. Power Button, SAUPWK Bypass & AOD Wakeup Responsiveness ---
+persist.aod.screenshot.wakeup.delay=0
+persist.aod.screenshot.wakeup.trigger.delay=0
+persist.sys.saupwk_test=true
+persist.sys.saupwk_en=0
+
+# --- 3. Camera Ultra HDR Crash Fix & Video Color/Codec2 (Exynos 2100) ---
+ro.camera.disableJpegR=true
+ro.vendor.cscsupported=1
+vendor.debug.c2.sbwc.enable=true
+
+# --- 4. Bluetooth Audio, A2DP Offload & Broadcom Discovery Fix ---
+persist.bluetooth.a2dp_offload.disabled=true
+ro.bluetooth.library_name=libbluetooth.so
+persist.vendor.bluetooth.low_power_debug.enable=false
+persist.sys.oplus.bt.inquiry_cache=false
+persist.sys.oplus.bt.sensorhub_ble_scan=false
+persist.sys.bt.blr_over_mrc_ibf=false
+persist.bluetooth.ibf.feature_mask=0
+persist.bluetooth.hpm.feature_mask=0
+persist.bluetooth.bqr.event_mask=0
+persist.bluetooth.choppy_heal.feature_mask=0
+persist.sys.oplus.bt.le_audio=false
+
+# --- 5. Audio Low-Latency / AAudio ---
+audio.offload.min.duration.secs=30
+aaudio.mmap_policy=2
+aaudio.mmap_exclusive_policy=2
+aaudio.hw_burst_min_usec=2000
+af.fast_track_multiplier=1
+
+# --- 6. Ultrasonic UDFPS Metadata (QBT2600 on t2s) ---
+persist.sys.phh.ultrasonic_udfps=true
+persist.sys.phh.samsung_fingerprint=0
+ro.vendor.fingerprint.type=udfps
+ro.vendor.fingerprint.sensor_location=550|1915|140
+ro.vendor.fingerprint.force_calibrate=true
+
+# --- 7. RIL & 5G/4G Mobile Network (VoLTE/IMS disabled per user preference) ---
+ro.telephony.default_network=26,9
+vendor.sec.rild.libpath=/vendor/lib64/libsec-ril.so
+
+# --- 8. Keystore / hermesd Crash Suppression ---
+ro.hardware.keystore=mdfpp
+ro.hardware.keystore_desede=true
+ro.security.keystore.keytype=sakv2,gak,sgak,
+security.securehw.available=false
+security.securenvm.available=false
+
+# --- 9. NFC Disabled (SN100U/NfcNci background processes stopped; ALS runs in t2s_als_copr) ---
+persist.sys.oplus.nfc.always_disable=true
+
+# --- 10. Galaxy S21+ (t2s / SM-G996N) About Device Identity, Display Size & Beta Dialog Suppression ---
+persist.sys.is_dpp=0
+ro.product.cpuinfo=Samsung Exynos 2100
+ro.oplus.display.screenSizeInches.primary=6.7
+ro.oplus.display.screenhole.positon=510,20:570,80
+ro.vendor.oplus.market.name=Samsung Galaxy S21+ 5G
+ro.vendor.oplus.market.enname=Samsung Galaxy S21+ 5G
+
+# --- 11. RAM Optimization (Disable UFS NAND Swap / RAM Expansion) ---
+persist.sys.oplus.nandswap=false
+persist.sys.oplus.nandswap.condition=false
+
+# --- 12. Battery Optimization (Disable Debug Loggers & Display/Video Tracing) ---
+debug.oplus.video.log.enable=0
+debug.sf.oplus_display_trace.enable=0
+
+# --- 13. Display Physical Density (S21+ t2s FHD+ 1080x2400) ---
+ro.sf.lcd_density=480
+ro.oplus.density.fhd_default=480
+ro.oplus.density.qhd_default=480
+persist.oplus.display.defaultresolution_density=480
+ro.density.screenzoom.fdh=380,420,480,540,540
+ro.density.screenzoom.qdh=380,420,480,540,540

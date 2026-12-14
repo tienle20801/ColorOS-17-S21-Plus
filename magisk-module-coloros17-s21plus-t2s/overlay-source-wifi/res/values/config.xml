@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Bypass Oplus WifiChannelUtilization NPE on null WifiLinkLayerStats.radioStats on Exynos 2100 Wi-Fi HAL -->
+    <bool name="config_wifiChannelUtilizationOverrideEnabled">true</bool>
+</resources>

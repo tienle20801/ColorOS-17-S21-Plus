@@ -1,0 +1,10 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="me.coloros.fix.overlay.samsung.t2s"
+    android:versionCode="1"
+    android:versionName="1.0">
+    <application android:hasCode="false" />
+    <overlay
+        android:targetPackage="android"
+        android:priority="999"
+        android:isStatic="true" />
+</manifest>

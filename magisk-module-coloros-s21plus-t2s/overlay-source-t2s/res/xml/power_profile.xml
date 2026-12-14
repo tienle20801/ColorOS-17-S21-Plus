@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Samsung Galaxy S21+ 5G (t2s / SM-G996N, Exynos 2100) Power Profile -->
+<device name="Android">
+    <item name="none">0</item>
+    <item name="ambient.on.display0">45</item>
+    <item name="screen.on.display0">95</item>
+    <item name="screen.full.display0">420</item>
+    <item name="bluetooth.active">80</item>
+    <item name="bluetooth.on">2</item>
+    <item name="wifi.on">2</item>
+    <item name="wifi.active">120</item>
+    <item name="wifi.scan">50</item>
+    <item name="audio">28</item>
+    <item name="video">55</item>
+    <item name="camera.flashlight">180</item>
+    <item name="camera.avg">520</item>
+    <item name="gps.on">45</item>
+    <item name="radio.active">160</item>
+    <item name="radio.scanning">60</item>
+    <array name="radio.on">
+        <value>6</value>
+        <value>3</value>
+    </array>
+    <item name="modem.controller.sleep">2</item>
+    <item name="modem.controller.idle">6</item>
+    <item name="modem.controller.rx">140</item>
+    <array name="modem.controller.tx">
+        <value>90</value>
+        <value>130</value>
+        <value>180</value>
+        <value>250</value>
+        <value>340</value>
+    </array>
+    <item name="modem.controller.voltage">3850</item>
+    <array name="cpu.clusters.cores">
+        <value>4</value>
+        <value>3</value>
+        <value>1</value>
+    </array>
+    <!-- Cluster 0: 4x Cortex-A55 (400MHz - 2.21GHz) -->
+    <array name="cpu.speeds.cluster0">
+        <value>400000</value>
+        <value>533000</value>
+        <value>650000</value>
+        <value>754000</value>
+        <value>858000</value>
+        <value>962000</value>
+        <value>1066000</value>
+        <value>1170000</value>
+        <value>1274000</value>
+        <value>1378000</value>
+        <value>1482000</value>
+        <value>1586000</value>
+        <value>1690000</value>
+        <value>1794000</value>
+        <value>1898000</value>
+        <value>2002000</value>
+        <value>2106000</value>
+        <value>2210000</value>
+    </array>
+    <array name="cpu.active.cluster0">
+        <value>12</value>
+        <value>16</value>
+        <value>20</value>
+        <value>24</value>
+        <value>29</value>
+        <value>35</value>
+        <value>42</value>
+        <value>49</value>
+        <value>58</value>
+        <value>67</value>
+        <value>78</value>
+        <value>90</value>
+        <value>104</value>
+        <value>120</value>
+        <value>138</value>
+        <value>158</value>
+        <value>180</value>
+        <value>205</value>
+    </array>
+    <!-- Cluster 1: 3x Cortex-A78 (533MHz - 2.808GHz) -->
+    <array name="cpu.speeds.cluster1">
+        <value>533000</value>
+        <value>624000</value>
+        <value>728000</value>
+        <value>832000</value>
+        <value>936000</value>
+        <value>1040000</value>
+        <value>1144000</value>
+        <value>1248000</value>
+        <value>1352000</value>
+        <value>1456000</value>
+        <value>1560000</value>
+        <value>1664000</value>
+        <value>1768000</value>
+        <value>1872000</value>
+        <value>1976000</value>
+        <value>2080000</value>
+        <value>2184000</value>
+        <value>2288000</value>
+        <value>2392000</value>
+        <value>2496000</value>
+        <value>2600000</value>
+        <value>2704000</value>
+        <value>2808000</value>
+    </array>
+    <array name="cpu.active.cluster1">
+        <value>38</value>
+        <value>46</value>
+        <value>56</value>
+        <value>68</value>
+        <value>82</value>
+        <value>98</value>
+        <value>116</value>
+        <value>136</value>
+        <value>158</value>
+        <value>182</value>
+        <value>208</value>
+        <value>236</value>
+        <value>266</value>
+        <value>298</value>
+        <value>332</value>
+        <value>368</value>
+        <value>406</value>
+        <value>448</value>
+        <value>492</value>
+        <value>540</value>
+        <value>592</value>
+        <value>648</value>
+        <value>710</value>
+    </array>
+    <!-- Cluster 2: 1x Cortex-X1 (533MHz - 2.912GHz) -->
+    <array name="cpu.speeds.cluster2">
+        <value>533000</value>
+        <value>624000</value>
+        <value>728000</value>
+        <value>832000</value>
+        <value>936000</value>
+        <value>1040000</value>
+        <value>1144000</value>
+        <value>1248000</value>
+        <value>1352000</value>
+        <value>1456000</value>
+        <value>1560000</value>
+        <value>1664000</value>
+        <value>1768000</value>
+        <value>1872000</value>
+        <value>1976000</value>
+        <value>2080000</value>
+        <value>2184000</value>
+        <value>2288000</value>
+        <value>2392000</value>
+        <value>2496000</value>
+        <value>2600000</value>
+        <value>2704000</value>
+        <value>2808000</value>
+        <value>2912000</value>
+    </array>
+    <array name="cpu.active.cluster2">
+        <value>55</value>
+        <value>68</value>
+        <value>82</value>
+        <value>98</value>
+        <value>116</value>
+        <value>136</value>
+        <value>158</value>
+        <value>182</value>
+        <value>210</value>
+        <value>240</value>
+        <value>274</value>
+        <value>312</value>
+        <value>354</value>
+        <value>400</value>
+        <value>450</value>
+        <value>505</value>
+        <value>565</value>
+        <value>630</value>
+        <value>700</value>
+        <value>775</value>
+        <value>855</value>
+        <value>940</value>
+        <value>1030</value>
+        <value>1125</value>
+    </array>
+    <item name="cpu.idle">8</item>
+    <item name="cpu.suspend">3</item>
+    <array name="memory.bandwidths">
+        <value>22.7</value>
+    </array>
+    <item name="battery.capacity">4800</item>
+    <item name="wifi.controller.idle">1</item>
+    <item name="wifi.controller.rx">95</item>
+    <item name="wifi.controller.tx">150</item>
+    <array name="wifi.controller.tx_levels">
+        <value>90</value>
+        <value>150</value>
+        <value>210</value>
+        <value>280</value>
+    </array>
+    <item name="wifi.controller.voltage">3850</item>
+    <array name="wifi.batchedscan">
+        <value>.0002</value>
+        <value>.002</value>
+        <value>.02</value>
+        <value>.2</value>
+        <value>2</value>
+    </array>
+    <item name="bluetooth.controller.idle">0.5</item>
+    <item name="bluetooth.controller.rx">35</item>
+    <item name="bluetooth.controller.tx">45</item>
+    <item name="bluetooth.controller.voltage">3850</item>
+    <array name="gps.signalqualitybased">
+        <value>45</value>
+        <value>20</value>
+    </array>
+    <item name="gps.voltage">3850</item>
+</device>

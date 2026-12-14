@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+    <!-- Calibrated for Samsung Galaxy S21+ (t2s) TMD4912 ALS + S6E3HAB panel -->
+    <version>20261213</version>
+
+    <lux_table name="expressiveness">
+        <lux>0     ,13.0</lux>
+        <lux>1     ,28.0</lux>
+        <lux>2     ,43.0</lux>
+        <lux>3     ,57.0</lux>
+        <lux>4     ,69.0</lux>
+        <lux>5     ,80.0</lux>
+        <lux>10    ,116.0</lux>
+        <lux>15    ,137.0</lux>
+        <lux>18    ,147.0</lux>
+        <lux>20    ,151.0</lux>
+        <lux>25    ,156.0</lux>
+        <lux>50    ,168.0</lux>
+        <lux>100   ,182.0</lux>
+        <lux>300   ,210.0</lux>
+        <lux>500   ,236.0</lux>
+        <lux>1000  ,305.0</lux>
+        <lux>2000  ,450.0</lux>
+        <lux>3000  ,500.0</lux>
+    </lux_table>
+
+    <hbm_lux_table id="-1">
+        <lux>3000  ,545.0</lux>
+        <lux>4000  ,590.0</lux>
+        <lux>5000  ,635.0</lux>
+        <lux>6000  ,680.0</lux>
+        <lux>7000  ,725.0</lux>
+        <lux>8000  ,770.0</lux>
+        <lux>9000  ,815.0</lux>
+        <lux>10000 ,860.0</lux>
+        <lux>20000 ,900.0</lux>
+    </hbm_lux_table>
+</root>
